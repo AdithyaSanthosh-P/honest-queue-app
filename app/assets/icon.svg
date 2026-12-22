@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Honest Queue">
+  <rect x="2" y="2" width="20" height="20" rx="4" fill="#1868DB"/>
+  <rect x="6" y="6.5" width="12" height="2.5" rx="1.25" fill="#FFFFFF"/>
+  <rect x="6" y="10.75" width="8" height="2.5" rx="1.25" fill="#FFFFFF"/>
+  <rect x="6" y="15" width="12" height="2.5" rx="1.25" fill="#FFFFFF" opacity="0.6"/>
+  <circle cx="17" cy="12" r="1.75" fill="#FFC716"/>
+</svg>

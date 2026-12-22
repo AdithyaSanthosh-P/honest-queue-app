@@ -1,0 +1,10 @@
+{
+  "today": "2027-01-04",
+  "policy": { "stickyOwner": false, "reviewerOrder": "listed" },
+  "rush": { "request_id": "RUSH", "deadline": "2027-01-05", "steps": "Legal[Ana]:1>Privacy:1" },
+  "options": {
+    "A": { "before": "FIRST" },
+    "B": { "before": "DESK-405" },
+    "C": { "before": "DESK-395" }
+  }
+}

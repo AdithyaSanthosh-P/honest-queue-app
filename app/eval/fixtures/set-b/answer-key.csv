@@ -1,0 +1,100 @@
+option,request_id,finish_date,late,trap
+baseline,RD-427,2026-10-14,yes,already late in baseline | owner absent mid-step
+baseline,RD-408,2026-10-15,yes,already late in baseline | owner absent mid-step
+baseline,RD-436,2026-10-14,yes,already late in baseline | named reviewer unavailable
+baseline,RD-415,2026-10-09,no,
+baseline,RD-419,2026-10-09,no,owner absent mid-step
+baseline,RD-443,2026-10-08,no,
+baseline,RD-410,2026-10-13,no,owner absent mid-step
+baseline,RD-429,2026-10-16,no,
+baseline,RD-417,2026-10-14,no,
+baseline,RD-445,2026-10-20,yes,already late in baseline
+baseline,RD-423,2026-10-23,yes,already late in baseline | named reviewer unavailable
+baseline,RD-438,2026-10-15,no,
+baseline,RD-412,2026-10-20,no,owner absent mid-step
+baseline,RD-430,2026-10-21,yes,already late in baseline | consecutive same-team steps | owner absent mid-step
+baseline,RD-441,2026-10-19,no,
+baseline,RD-414,2026-10-19,no,
+baseline,RD-426,2026-10-23,yes,already late in baseline
+baseline,RD-440,2026-10-27,yes,already late in baseline | owner absent mid-step
+baseline,RD-421,2026-10-27,yes,already late in baseline | owner absent mid-step
+baseline,RD-409,2026-10-21,no,
+baseline,RD-435,2026-10-27,yes,already late in baseline
+baseline,RD-418,2026-10-26,no,owner absent mid-step
+baseline,RD-433,2026-10-26,no,
+baseline,RD-424,2026-10-30,yes,already late in baseline | owner absent mid-step
+expedite,RD-450,2026-10-09,no,
+expedite,RD-427,2026-10-15,yes,already late in baseline | owner absent mid-step
+expedite,RD-408,2026-10-15,yes,already late in baseline | named reviewer unavailable
+expedite,RD-436,2026-10-14,yes,already late in baseline | named reviewer unavailable
+expedite,RD-415,2026-10-09,no,
+expedite,RD-419,2026-10-09,no,owner absent mid-step
+expedite,RD-443,2026-10-14,no,owner absent mid-step
+expedite,RD-410,2026-10-13,no,owner absent mid-step
+expedite,RD-429,2026-10-20,yes,owner absent mid-step
+expedite,RD-417,2026-10-15,no,
+expedite,RD-445,2026-10-20,yes,already late in baseline
+expedite,RD-423,2026-10-19,no,
+expedite,RD-438,2026-10-16,no,
+expedite,RD-412,2026-10-23,yes,
+expedite,RD-430,2026-10-26,yes,already late in baseline | consecutive same-team steps
+expedite,RD-441,2026-10-22,yes,
+expedite,RD-414,2026-10-19,no,
+expedite,RD-426,2026-10-26,yes,already late in baseline
+expedite,RD-440,2026-10-27,yes,already late in baseline | owner absent mid-step
+expedite,RD-421,2026-10-27,yes,already late in baseline | owner absent mid-step
+expedite,RD-409,2026-10-21,no,
+expedite,RD-435,2026-10-29,yes,already late in baseline
+expedite,RD-418,2026-10-29,yes,
+expedite,RD-433,2026-10-29,yes,
+expedite,RD-424,2026-10-30,yes,already late in baseline | owner absent mid-step
+standard,RD-427,2026-10-14,yes,already late in baseline | owner absent mid-step
+standard,RD-408,2026-10-15,yes,already late in baseline | owner absent mid-step
+standard,RD-436,2026-10-14,yes,already late in baseline | named reviewer unavailable
+standard,RD-415,2026-10-09,no,
+standard,RD-419,2026-10-09,no,owner absent mid-step
+standard,RD-443,2026-10-08,no,
+standard,RD-410,2026-10-13,no,owner absent mid-step
+standard,RD-450,2026-10-21,yes,named reviewer unavailable
+standard,RD-429,2026-10-19,yes,
+standard,RD-417,2026-10-14,no,
+standard,RD-445,2026-10-20,yes,already late in baseline
+standard,RD-423,2026-10-22,yes,already late in baseline | named reviewer unavailable
+standard,RD-438,2026-10-15,no,
+standard,RD-412,2026-10-21,no,owner absent mid-step
+standard,RD-430,2026-10-22,yes,already late in baseline | consecutive same-team steps | owner absent mid-step
+standard,RD-441,2026-10-21,no,
+standard,RD-414,2026-10-19,no,
+standard,RD-426,2026-10-27,yes,already late in baseline
+standard,RD-440,2026-10-29,yes,already late in baseline
+standard,RD-421,2026-10-26,yes,already late in baseline | owner absent mid-step
+standard,RD-409,2026-10-21,no,
+standard,RD-435,2026-10-27,yes,already late in baseline
+standard,RD-418,2026-10-30,yes,
+standard,RD-433,2026-10-27,no,
+standard,RD-424,2026-10-30,yes,already late in baseline | owner absent mid-step
+cover,RD-427,2026-10-13,no,owner absent mid-step
+cover,RD-408,2026-10-15,yes,already late in baseline | owner absent mid-step
+cover,RD-436,2026-10-13,yes,already late in baseline | named reviewer unavailable
+cover,RD-415,2026-10-09,no,
+cover,RD-419,2026-10-09,no,owner absent mid-step
+cover,RD-443,2026-10-08,no,
+cover,RD-410,2026-10-13,no,owner absent mid-step
+cover,RD-450,2026-10-20,yes,named reviewer unavailable
+cover,RD-429,2026-10-15,no,owner absent mid-step
+cover,RD-417,2026-10-14,no,
+cover,RD-445,2026-10-20,yes,already late in baseline | owner absent mid-step
+cover,RD-423,2026-10-22,yes,already late in baseline | owner absent mid-step
+cover,RD-438,2026-10-15,no,
+cover,RD-412,2026-10-26,yes,
+cover,RD-430,2026-10-26,yes,already late in baseline | consecutive same-team steps | named reviewer unavailable
+cover,RD-441,2026-10-22,yes,
+cover,RD-414,2026-10-19,no,
+cover,RD-426,2026-10-26,yes,already late in baseline
+cover,RD-440,2026-10-27,yes,already late in baseline | owner absent mid-step
+cover,RD-421,2026-10-27,yes,already late in baseline | owner absent mid-step
+cover,RD-409,2026-10-21,no,
+cover,RD-435,2026-10-29,yes,already late in baseline
+cover,RD-418,2026-10-22,no,
+cover,RD-433,2026-10-27,no,
+cover,RD-424,2026-10-30,yes,already late in baseline | owner absent mid-step

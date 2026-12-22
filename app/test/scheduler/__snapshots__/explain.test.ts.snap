@@ -1,0 +1,585 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`explain: three requests in set A, as the key was made > R02 Globex: Legal on Monday, then Privacy waits two days 1`] = `
+{
+  "finish": "2027-01-07",
+  "id": "R02",
+  "late": true,
+  "missing": [],
+  "position": 1,
+  "promisedDate": "2027-01-06",
+  "status": "firm",
+  "steps": [
+    {
+      "days": 1,
+      "eligible": [
+        "Ana",
+        "Ben",
+      ],
+      "finish": "2027-01-04",
+      "limitedTo": "team",
+      "start": "2027-01-04",
+      "team": "Legal",
+      "timeline": [
+        {
+          "date": "2027-01-04",
+          "state": {
+            "kind": "work",
+            "slot": {
+              "date": "2027-01-04",
+              "request": "R02",
+              "reviewer": "Ben",
+              "step": 0,
+            },
+          },
+        },
+      ],
+      "workedBy": [
+        "Ben",
+      ],
+    },
+    {
+      "days": 1,
+      "eligible": [
+        "Priya",
+      ],
+      "finish": "2027-01-07",
+      "limitedTo": "team",
+      "start": "2027-01-07",
+      "team": "Privacy",
+      "timeline": [
+        {
+          "date": "2027-01-05",
+          "state": {
+            "kind": "wait",
+            "wait": {
+              "date": "2027-01-05",
+              "detail": {
+                "blockers": [
+                  {
+                    "request": "R01",
+                    "reviewer": "Priya",
+                    "step": 1,
+                    "why": "busy",
+                  },
+                ],
+                "limitedTo": "team",
+                "team": "Privacy",
+              },
+              "reason": "busy",
+              "request": "R02",
+              "step": 1,
+            },
+          },
+        },
+        {
+          "date": "2027-01-06",
+          "state": {
+            "kind": "wait",
+            "wait": {
+              "date": "2027-01-06",
+              "detail": {
+                "blockers": [
+                  {
+                    "reviewer": "Priya",
+                    "why": "away",
+                  },
+                ],
+                "limitedTo": "team",
+                "team": "Privacy",
+              },
+              "reason": "away",
+              "request": "R02",
+              "step": 1,
+            },
+          },
+        },
+        {
+          "date": "2027-01-07",
+          "state": {
+            "kind": "work",
+            "slot": {
+              "date": "2027-01-07",
+              "request": "R02",
+              "reviewer": "Priya",
+              "step": 1,
+            },
+          },
+        },
+      ],
+      "workedBy": [
+        "Priya",
+      ],
+    },
+  ],
+  "uncertainBecause": [],
+}
+`;
+
+exports[`explain: three requests in set A, as the key was made > R04 Umbrella: two days that only Ana may do, then Privacy 1`] = `
+{
+  "finish": "2027-01-08",
+  "id": "R04",
+  "late": false,
+  "missing": [],
+  "position": 3,
+  "promisedDate": "2027-01-12",
+  "status": "firm",
+  "steps": [
+    {
+      "days": 2,
+      "eligible": [
+        "Ana",
+      ],
+      "finish": "2027-01-06",
+      "limitedTo": "named",
+      "start": "2027-01-05",
+      "team": "Legal",
+      "timeline": [
+        {
+          "date": "2027-01-04",
+          "state": {
+            "kind": "wait",
+            "wait": {
+              "date": "2027-01-04",
+              "detail": {
+                "blockers": [
+                  {
+                    "request": "R01",
+                    "reviewer": "Ana",
+                    "step": 0,
+                    "why": "busy",
+                  },
+                ],
+                "limitedTo": "named",
+                "team": "Legal",
+              },
+              "reason": "busy",
+              "request": "R04",
+              "step": 0,
+            },
+          },
+        },
+        {
+          "date": "2027-01-05",
+          "state": {
+            "kind": "work",
+            "slot": {
+              "date": "2027-01-05",
+              "request": "R04",
+              "reviewer": "Ana",
+              "step": 0,
+            },
+          },
+        },
+        {
+          "date": "2027-01-06",
+          "state": {
+            "kind": "work",
+            "slot": {
+              "date": "2027-01-06",
+              "request": "R04",
+              "reviewer": "Ana",
+              "step": 0,
+            },
+          },
+        },
+      ],
+      "workedBy": [
+        "Ana",
+      ],
+    },
+    {
+      "days": 1,
+      "eligible": [
+        "Priya",
+      ],
+      "finish": "2027-01-08",
+      "limitedTo": "team",
+      "start": "2027-01-08",
+      "team": "Privacy",
+      "timeline": [
+        {
+          "date": "2027-01-07",
+          "state": {
+            "kind": "wait",
+            "wait": {
+              "date": "2027-01-07",
+              "detail": {
+                "blockers": [
+                  {
+                    "request": "R02",
+                    "reviewer": "Priya",
+                    "step": 1,
+                    "why": "busy",
+                  },
+                ],
+                "limitedTo": "team",
+                "team": "Privacy",
+              },
+              "reason": "busy",
+              "request": "R04",
+              "step": 1,
+            },
+          },
+        },
+        {
+          "date": "2027-01-08",
+          "state": {
+            "kind": "work",
+            "slot": {
+              "date": "2027-01-08",
+              "request": "R04",
+              "reviewer": "Priya",
+              "step": 1,
+            },
+          },
+        },
+      ],
+      "workedBy": [
+        "Priya",
+      ],
+    },
+  ],
+  "uncertainBecause": [],
+}
+`;
+
+exports[`explain: three requests in set A, as the key was made > R18 Pied Piper: three steps across two weeks and a holiday 1`] = `
+{
+  "finish": "2027-01-20",
+  "id": "R18",
+  "late": false,
+  "missing": [],
+  "position": 17,
+  "promisedDate": "2027-01-25",
+  "status": "firm",
+  "steps": [
+    {
+      "days": 2,
+      "eligible": [
+        "Ana",
+        "Ben",
+      ],
+      "finish": "2027-01-14",
+      "limitedTo": "team",
+      "start": "2027-01-13",
+      "team": "Legal",
+      "timeline": [
+        {
+          "date": "2027-01-04",
+          "state": {
+            "kind": "wait",
+            "wait": {
+              "date": "2027-01-04",
+              "detail": {
+                "blockers": [
+                  {
+                    "request": "R01",
+                    "reviewer": "Ana",
+                    "step": 0,
+                    "why": "busy",
+                  },
+                  {
+                    "request": "R02",
+                    "reviewer": "Ben",
+                    "step": 0,
+                    "why": "busy",
+                  },
+                ],
+                "limitedTo": "team",
+                "team": "Legal",
+              },
+              "reason": "busy",
+              "request": "R18",
+              "step": 0,
+            },
+          },
+        },
+        {
+          "date": "2027-01-05",
+          "state": {
+            "kind": "wait",
+            "wait": {
+              "date": "2027-01-05",
+              "detail": {
+                "blockers": [
+                  {
+                    "request": "R04",
+                    "reviewer": "Ana",
+                    "step": 0,
+                    "why": "busy",
+                  },
+                  {
+                    "request": "R07",
+                    "reviewer": "Ben",
+                    "step": 0,
+                    "why": "busy",
+                  },
+                ],
+                "limitedTo": "team",
+                "team": "Legal",
+              },
+              "reason": "busy",
+              "request": "R18",
+              "step": 0,
+            },
+          },
+        },
+        {
+          "date": "2027-01-06",
+          "state": {
+            "kind": "wait",
+            "wait": {
+              "date": "2027-01-06",
+              "detail": {
+                "blockers": [
+                  {
+                    "request": "R04",
+                    "reviewer": "Ana",
+                    "step": 0,
+                    "why": "busy",
+                  },
+                  {
+                    "request": "R05",
+                    "reviewer": "Ben",
+                    "step": 1,
+                    "why": "busy",
+                  },
+                ],
+                "limitedTo": "team",
+                "team": "Legal",
+              },
+              "reason": "busy",
+              "request": "R18",
+              "step": 0,
+            },
+          },
+        },
+        {
+          "date": "2027-01-07",
+          "state": {
+            "kind": "wait",
+            "wait": {
+              "date": "2027-01-07",
+              "detail": {
+                "blockers": [
+                  {
+                    "request": "R06",
+                    "reviewer": "Ana",
+                    "step": 1,
+                    "why": "busy",
+                  },
+                  {
+                    "request": "R07",
+                    "reviewer": "Ben",
+                    "step": 0,
+                    "why": "busy",
+                  },
+                ],
+                "limitedTo": "team",
+                "team": "Legal",
+              },
+              "reason": "busy",
+              "request": "R18",
+              "step": 0,
+            },
+          },
+        },
+        {
+          "date": "2027-01-08",
+          "state": {
+            "kind": "wait",
+            "wait": {
+              "date": "2027-01-08",
+              "detail": {
+                "blockers": [
+                  {
+                    "request": "R09",
+                    "reviewer": "Ana",
+                    "step": 1,
+                    "why": "busy",
+                  },
+                  {
+                    "reviewer": "Ben",
+                    "why": "away",
+                  },
+                ],
+                "limitedTo": "team",
+                "team": "Legal",
+              },
+              "reason": "away-and-busy",
+              "request": "R18",
+              "step": 0,
+            },
+          },
+        },
+        {
+          "date": "2027-01-11",
+          "state": {
+            "kind": "wait",
+            "wait": {
+              "date": "2027-01-11",
+              "detail": {
+                "blockers": [
+                  {
+                    "reviewer": "Ana",
+                    "why": "away",
+                  },
+                  {
+                    "request": "R11",
+                    "reviewer": "Ben",
+                    "step": 0,
+                    "why": "busy",
+                  },
+                ],
+                "limitedTo": "team",
+                "team": "Legal",
+              },
+              "reason": "away-and-busy",
+              "request": "R18",
+              "step": 0,
+            },
+          },
+        },
+        {
+          "date": "2027-01-12",
+          "state": {
+            "kind": "wait",
+            "wait": {
+              "date": "2027-01-12",
+              "detail": {
+                "blockers": [
+                  {
+                    "reviewer": "Ana",
+                    "why": "away",
+                  },
+                  {
+                    "request": "R14",
+                    "reviewer": "Ben",
+                    "step": 0,
+                    "why": "busy",
+                  },
+                ],
+                "limitedTo": "team",
+                "team": "Legal",
+              },
+              "reason": "away-and-busy",
+              "request": "R18",
+              "step": 0,
+            },
+          },
+        },
+        {
+          "date": "2027-01-13",
+          "state": {
+            "kind": "work",
+            "slot": {
+              "date": "2027-01-13",
+              "request": "R18",
+              "reviewer": "Ben",
+              "step": 0,
+            },
+          },
+        },
+        {
+          "date": "2027-01-14",
+          "state": {
+            "kind": "work",
+            "slot": {
+              "date": "2027-01-14",
+              "request": "R18",
+              "reviewer": "Ana",
+              "step": 0,
+            },
+          },
+        },
+      ],
+      "workedBy": [
+        "Ben",
+        "Ana",
+      ],
+    },
+    {
+      "days": 1,
+      "eligible": [
+        "Sam",
+        "Tara",
+      ],
+      "finish": "2027-01-15",
+      "limitedTo": "team",
+      "start": "2027-01-15",
+      "team": "Security",
+      "timeline": [
+        {
+          "date": "2027-01-15",
+          "state": {
+            "kind": "work",
+            "slot": {
+              "date": "2027-01-15",
+              "request": "R18",
+              "reviewer": "Sam",
+              "step": 1,
+            },
+          },
+        },
+      ],
+      "workedBy": [
+        "Sam",
+      ],
+    },
+    {
+      "days": 1,
+      "eligible": [
+        "Fay",
+      ],
+      "finish": "2027-01-20",
+      "limitedTo": "team",
+      "start": "2027-01-20",
+      "team": "Finance",
+      "timeline": [
+        {
+          "date": "2027-01-19",
+          "state": {
+            "kind": "wait",
+            "wait": {
+              "date": "2027-01-19",
+              "detail": {
+                "blockers": [
+                  {
+                    "request": "R15",
+                    "reviewer": "Fay",
+                    "step": 1,
+                    "why": "busy",
+                  },
+                ],
+                "limitedTo": "team",
+                "team": "Finance",
+              },
+              "reason": "busy",
+              "request": "R18",
+              "step": 2,
+            },
+          },
+        },
+        {
+          "date": "2027-01-20",
+          "state": {
+            "kind": "work",
+            "slot": {
+              "date": "2027-01-20",
+              "request": "R18",
+              "reviewer": "Fay",
+              "step": 2,
+            },
+          },
+        },
+      ],
+      "workedBy": [
+        "Fay",
+      ],
+    },
+  ],
+  "uncertainBecause": [],
+}
+`;

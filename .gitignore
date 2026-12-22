@@ -1,0 +1,27 @@
+# dependencies and build output
+node_modules/
+dist/
+coverage/
+.forge/
+app/.forge/
+
+# never commit secrets
+.env
+.env.*
+*.pem
+credentials.json
+
+# local-only tool settings and caches
+.claude/settings.local.json
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+
+# Atlassian skill test fixtures contain deliberately fake tokens
+**/forge-security-review/evals/
+
+# Message Board state (per checkout: read cursor, agent name)
+.board/

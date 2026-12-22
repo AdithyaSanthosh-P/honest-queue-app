@@ -1,0 +1,22 @@
+Key,Summary,Status,Due date,Rank,Description,Comments
+DESK-360,Acme subprocessor list,Open,2027-01-07,0|i0102f:,"Privacy, 1 day.",
+DESK-377,Umbrella DPA renewal,Open,2027-01-12,0|i00wr8:,"Legal 2 days, then Privacy 1 day.",31/Dec/26 Ben: has to be Ana for the legal part - she negotiated the original DPA and Umbrella's counsel only deals with her.
+DESK-388,Hooli pen test scope,Open,2027-01-11,0|i00xpa:,"Security to review scope (2 days), Legal to sign after (1d).","02/Jan/27 Tara: looked at the scope doc properly - this is 3 days of Security work, not 2."
+DESK-392,Vandelay import terms,Open,"Jan 21, 2027",0|i012fk:,"Ana only for the legal part (she holds the import licence context) - 1 day. Then Finance check, 1 day.",
+DESK-395,Soylent procurement pack,Open,15/Jan/27,0|i00zle:,"Finance check (1 day), then Legal (1 day), then Security (1 day).",02/Jan/27 Dana (Sales): Soylent agreed to move the deadline to 19 Jan. (Can someone update the due date field? I don't have edit rights.)
+DESK-398,Globex: data sharing agreement,Open,06/Jan/27,0|i00vc5:,Needs Legal 1d -> Privacy 1d. Customer go-live depends on it.,
+DESK-401,Stark MSA redline,Open,"Jan 8, 2027",0|i00y6b:,Legal: 2 days.,
+DESK-405,Initech vendor security questionnaire,Open,"Jan 8, 2027",0|i00wa7:,Security review - two days.,
+DESK-409,Wayne Enterprises DPIA,Open,15/Jan/27,0|i00z4d:,DPIA: Privacy 2d -> Security 1d.,
+DESK-412,HR - Contractor policy update,Open,2027-01-06,0|i00uv4:,"Legal review (1 day), then Privacy sign-off (1 day).",
+DESK-415,Cyberdyne export control check,Open,20/Jan/27,0|i010jg:,"Legal first (a day), then Security x2 days.",
+DESK-419,Tyrell retention policy,Open,"Jan 22, 2027",0|i0110h:,"Privacy review, 2 days.",
+DESK-421,Nakatomi - lease addendum,Open,08/Jan/27,0|i00vt6:,"Legal, 2 days.","03/Jan/27 Dana (Sales): customer withdrew this on Saturday, no longer needed. Leaving the ticket open till Friday so I can add the audit note."
+DESK-424,Gringotts payment terms,Open,2027-01-15,0|i011hi:,Finance - one day.,
+DESK-427,Oscorp NDA,Open,11/Jan/27,0|i011yj:,Standard NDA. Legal 1d.,
+DESK-430,Pricing exception - Finance request,Open,13/Jan/27,0|i00x89:,Legal sign-off (1 day) once Finance have done their 2 days of modelling.,
+DESK-431,Massive Dynamic SOC2 review,Open,22/Jan/27,0|i012wl:,Security 2 days then Privacy 1 day.,
+DESK-433,Stark MSA redline (resubmitted),Open,"Jan 8, 2027",0|i00ync:,"Legal: 2 days. Same redline as before, resubmitting in case the first one got lost.",04/Jan/27 Ben: this is a duplicate of DESK-401 - same document. Will close when I get a minute.
+DESK-436,Duff marketing consent wording,Open,2027-01-19,0|i013dm:,Privacy 1 day then Legal 1 day.,
+DESK-438,Pied Piper code escrow,Open,25/Jan/27,0|i013un:,1) Legal 2d  2) Security 1d  3) Finance 1d,
+DESK-440,Zorg bespoke integration review,Open,29/Jan/27,0|i014bo:,"Legal 1 day, then Security - size TBD, waiting on their architecture doc before anyone can estimate.",

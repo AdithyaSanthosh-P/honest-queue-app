@@ -1,0 +1,9 @@
+{
+ "excluded": {
+  "DESK-421": "withdrawn",
+  "DESK-433": "duplicate"
+ },
+ "no_estimate": [
+  "DESK-440"
+ ]
+}

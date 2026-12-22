@@ -1,0 +1,19 @@
+request_id,customer,rank,deadline,steps
+R01,HR - Contractor policy,1,2027-01-06,Legal:1>Privacy:1
+R02,Globex - Data sharing,2,2027-01-06,Legal:1>Privacy:1
+R03,Initech - Vendor security,3,2027-01-08,Security:2
+R04,Umbrella - DPA renewal,4,2027-01-12,Legal[Ana]:2>Privacy:1
+R05,Finance - Pricing exception,5,2027-01-13,Finance:2>Legal:1
+R06,Hooli - Pen test scope,6,2027-01-11,Security:3>Legal:1
+R07,Stark - MSA redline,7,2027-01-08,Legal:2
+R08,Wayne - DPIA,8,2027-01-15,Privacy:2>Security:1
+R09,Soylent - Procurement,9,2027-01-19,Finance:1>Legal:1>Security:1
+R10,Acme - Subprocessor list,10,2027-01-07,Privacy:1
+R11,Cyberdyne - Export check,11,2027-01-20,Legal:1>Security:2
+R12,Tyrell - Retention policy,12,2027-01-22,Privacy:2
+R13,Gringotts - Payment terms,13,2027-01-15,Finance:1
+R14,Oscorp - NDA,14,2027-01-11,Legal:1
+R15,Vandelay - Import terms,15,2027-01-21,Legal[Ana]:1>Finance:1
+R16,Massive - SOC2 review,16,2027-01-22,Security:2>Privacy:1
+R17,Duff - Marketing consent,17,2027-01-19,Privacy:1>Legal:1
+R18,Pied Piper - Code escrow,18,2027-01-25,Legal:2>Security:1>Finance:1

@@ -1,0 +1,393 @@
+# Honest Queue. Every module key, field and scope here comes from the Forge
+# manifest reference (see docs/research.md section 1 and docs/spikes/T-003.md).
+# The action entries must match app/shared/actions.ts: test/manifest.test.ts checks.
+# Scopes and module types freeze at the end of wave 0 (docs/plan.md T-010).
+modules:
+  jiraServiceManagement:queuePage:
+    - key: hq-desk
+      resource: desk
+      resolver:
+        function: resolver
+      render: native
+      title: Honest Queue
+  jira:issuePanel:
+    - key: hq-request
+      resource: request
+      resolver:
+        function: resolver
+      render: native
+      title: Honest Queue
+      icon: resource:assets;icon.svg
+  jira:adminPage:
+    # In the Apps section of Jira admin settings.
+    - key: hq-admin
+      resource: start
+      resolver:
+        function: resolver
+      render: native
+      title: Honest Queue
+    # The "Get started" button on the app's entry in Manage apps. Not shown in the sidebar.
+    - key: hq-start
+      resource: start
+      resolver:
+        function: resolver
+      render: native
+      title: Get started with Honest Queue
+      useAsGetStarted: true
+  # Wave 2, D: the promise dashboard as a Jira dashboard gadget. Keys from the jira:dashboardGadget
+  # reference (to be deprecated by 17 May 2027, fine for judging). The thumbnail is the reference's own
+  # Atlassian-hosted icon: the user's browser loads it, the app makes no outside call.
+  jira:dashboardGadget:
+    - key: hq-promise-gadget
+      title: Honest Queue promise record
+      description: How a review desk keeps its promises, week by week, and what is at risk now.
+      thumbnail: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      resource: gadget
+      render: native
+      resolver:
+        function: resolver
+      edit:
+        resource: gadget-edit
+        render: native
+  jiraServiceManagement:portalRequestDetailPanel:
+    - key: hq-portal
+      resource: portal
+      # Its own function, which registers only ping and getPortalPromise: customers can open
+      # this panel, so no agent resolver may be reachable from it (security review B2).
+      resolver:
+        function: portal-resolver
+      render: native
+      title: Promised date
+      unlicensedAccess:
+        - customer
+        - unlicensed
+  rovo:agent:
+    - key: hq-agent
+      name: Honest Queue
+      description: Answers questions about a review desk's queue, its dates and its approved decisions.
+      # The prompt lives in app/rovo/agent/prompt.txt (lane L5, T-402); prompt as a resource needs Forge CLI 10.6+ (rovo:agent reference).
+      prompt: resource:agent;prompt.txt
+      conversationStarters:
+        - Show me this desk's queue and who is late
+        - What happens if we take this rush request at the top?
+        - Why did this request's date move?
+        - Explain when this request will finish
+        - How well is this desk keeping its promises?
+      actions:
+        - compare-offers
+        - explain-date
+        - get-decision
+        - list-desk
+        - promise-stats
+        - propose-steps
+        - save-customer-draft
+      skills:
+        - rush-request-triage
+  rovo:mcp:
+    - key: hq-mcp
+      name: Honest Queue MCP
+      tools:
+        - compare-offers
+        - explain-date
+        - get-decision
+        - list-desk
+        - promise-stats
+  rovo:skill:
+    - key: rush-request-triage
+      source:
+        dir: rovo/skills/rush-request-triage
+      dependencies:
+        tools:
+          - compare-offers
+          - explain-date
+          - get-decision
+          - list-desk
+          - promise-stats
+  action:
+    - key: compare-offers
+      name: Compare offers for a rush request
+      function: act-compare-offers
+      actionVerb: GET
+      description: "Shows what taking a rush request at different places in a review desk's queue does to
+        every other request: who finishes later, who misses their promised date, and the day-by-day
+        reason. Fixed rules, recorded inputs. Changes nothing."
+      inputs:
+        requestKey:
+          title: Rush request key
+          type: string
+          required: true
+          description: The Jira key of the rush request, for example DESK-42.
+        offers:
+          title: Offers to compare
+          type: string
+          required: false
+          description: "Comma-separated places to try: top, bottom, no-new-missed-promises (the highest place
+            where nobody newly misses a promised date), fairest (every place tried; the one with the fewest
+            missed promises, then the fewest days late), defer (not now), before:KEY or after:KEY.
+            Leave empty for top, no-new-missed-promises, fairest and defer."
+    - key: explain-date
+      name: Explain a request's date
+      function: act-explain-date
+      actionVerb: GET
+      description: "Explains one request's earliest finish date on a review desk: its review steps in
+        order, who can do each, who works on it each day, and for each day it waits, who was away or
+        busy with what. Fixed rules, recorded inputs. Changes nothing."
+      inputs:
+        requestKey:
+          title: Request key
+          type: string
+          required: true
+          description: The Jira key of the request, for example DESK-17.
+    - key: get-decision
+      name: Get the decision record for a request
+      function: act-get-decision
+      actionVerb: GET
+      description: "Returns the approved decisions that involve one request, newest first: which rush
+        request was taken and where, who approved it, when and why, and every request that moved with
+        its dates before and after. Reads the saved record. Changes nothing."
+      inputs:
+        requestKey:
+          title: Request key
+          type: string
+          required: true
+          description: The Jira key of the rush request or of a request that moved.
+    - key: list-desk
+      name: List a review desk
+      function: act-list-desk
+      actionVerb: GET
+      description: "Lists a review desk's queue in order: each request's key, title, earliest finish date,
+        promised date and whether it is late, plus new requests with no place in the queue yet. Fixed
+        rules, recorded inputs. Changes nothing."
+      inputs:
+        spaceKey:
+          title: Service space key
+          type: string
+          required: true
+          description: The key of the Jira Service Management space the desk belongs to, for example DESK.
+    - key: promise-stats
+      name: A review desk's promise record
+      function: act-promise-stats
+      actionVerb: GET
+      description: "How well a review desk keeps its promises: the share resolved by the date first promised
+        over 12 weeks, with the weekly trend, the requests at risk now, and each reviewer's load for the
+        next four weeks. Fixed rules, recorded data. Changes nothing."
+      inputs:
+        spaceKey:
+          title: Service space key
+          type: string
+          required: true
+          description: The key of the Jira Service Management space the desk belongs to, for example DESK.
+    - key: propose-steps
+      name: Propose review steps for a request
+      function: act-propose-steps
+      actionVerb: UPDATE
+      description: "Saves proposed review steps for one request, each with the text it was read from. It
+        only saves a proposal: nothing is scheduled until a desk lead confirms it in the request's
+        Honest Queue panel. Never use it to accept an offer or change a date."
+      inputs:
+        requestKey:
+          title: Request key
+          type: string
+          required: true
+          description: The Jira key of the request the steps are for.
+        steps:
+          title: Steps
+          type: string
+          required: true
+          description: 'A JSON list of steps in order. Each step is an object with "team" (name), "days"
+            (whole working days), optionally "reviewer" (the one person who must do it), "quote" (the
+            exact words from the request this step was read from, required; a quote that is not in
+            that text is refused) and optionally "commentId" (the comment the quote is in; leave out
+            if it is in the description). Example:
+            [{"team":"Legal","days":2,"reviewer":"Ana","quote":"has to be Ana for the legal
+            part","commentId":"10042"},{"team":"Privacy","days":1,"quote":"then Privacy 1 day"}]'
+    # Wave 2, B (CR-4): only saves a draft; the desk lead edits and sends it from the request panel.
+    - key: save-customer-draft
+      name: Save a draft message to a customer
+      function: act-save-customer-draft
+      actionVerb: UPDATE
+      description: "Saves a draft message to the customer of one request that an approved decision moved,
+        for a desk lead to review. It never sends anything: the lead edits and sends it from the
+        request's Honest Queue panel."
+      inputs:
+        requestKey:
+          title: Request key
+          type: string
+          required: true
+          description: The Jira key of the request whose customer the message is for, for example DESK-4.
+        decisionId:
+          title: Decision ID
+          type: string
+          required: true
+          description: The ID of the approved decision that moved the request, as given in the request to
+            draft the message.
+        message:
+          title: Message
+          type: string
+          required: true
+          description: "The draft, in plain words, at most 2,000 characters. Use only the facts given for this
+            customer: no other request, customer, reviewer or date."
+    # Wave 2, J: a Jira Automation action. Only the actionProvider below lists it, so Rovo never
+    # does. Keys and fields from the Forge manifest reference, "Action" (Automation).
+    - key: check-promise-impact
+      name: 'Honest Queue: check promise impact'
+      function: automation-check-impact
+      actionVerb: GET
+      description: Shows whose promised dates would slip if this request were taken now. Changes nothing.
+      config:
+        resource: automation-config
+        render: native
+      inputs:
+        requestKey:
+          title: Request
+          type: string
+          required: true
+          description: The request to weigh, usually {{issue.key}}.
+      outputs:
+        newlyLate:
+          description: How many requests would newly miss their promised date if it were taken now.
+          type: integer
+          nullable: false
+        safePlace:
+          description: The highest place in the queue where nobody newly misses a promise.
+          type: integer
+          nullable: true
+        fairestPlace:
+          description: The fairest place in the queue (fewest missed promises, then fewest days late).
+          type: integer
+          nullable: true
+        rushFinish:
+          description: When it would finish if taken now (YYYY-MM-DD).
+          type: string
+          nullable: true
+        summary:
+          description: One line in plain words. It names no other request.
+          type: string
+          nullable: false
+      outputContext:
+        entityName: impact
+        outputType: OBJECT
+        outputDomain: honest-queue
+  automation:actionProvider:
+    - key: hq-automation
+      actions:
+        - check-promise-impact
+  trigger:
+    - key: hq-installed
+      function: on-installed
+      events:
+        - avi:forge:installed:app
+    - key: hq-issues
+      function: on-issue-event
+      events:
+        - avi:jira:created:issue
+        - avi:jira:updated:issue
+        - avi:jira:deleted:issue
+      filter:
+        ignoreSelf: true
+  scheduledTrigger:
+    - key: hq-daily
+      function: on-daily
+      interval: day
+  consumer:
+    - key: hq-mirror-consumer
+      queue: hq-mirror
+      function: mirror-consumer
+  # Makes the decision property searchable in JQL, for example `hqRole = "moved"` (spike T-004).
+  # Keys must match DecisionProperty in app/shared/offers.ts.
+  jira:entityProperty:
+    - key: hq-decision-index
+      entityType: issue
+      propertyKey: honestQueue.decision
+      values:
+        - path: decisionId
+          type: string
+          searchAlias: hqDecisionId
+        - path: deskRevision
+          type: number
+          searchAlias: hqDeskRevision
+        - path: role
+          type: string
+          searchAlias: hqRole
+  sql:
+    - key: main
+      engine: mysql
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: portal-resolver
+      handler: index.portalHandler
+    - key: act-compare-offers
+      handler: index.actCompareOffers
+    - key: act-explain-date
+      handler: index.actExplainDate
+    - key: act-get-decision
+      handler: index.actGetDecision
+    - key: act-list-desk
+      handler: index.actListDesk
+    - key: act-promise-stats
+      handler: index.actPromiseStats
+    - key: act-propose-steps
+      handler: index.actProposeSteps
+    - key: act-save-customer-draft
+      handler: index.actSaveCustomerDraft
+    - key: automation-check-impact
+      handler: index.automationCheckImpact
+    - key: on-installed
+      handler: index.onInstalled
+    - key: on-issue-event
+      handler: index.onIssueEvent
+    - key: on-daily
+      handler: index.onDaily
+    - key: mirror-consumer
+      handler: index.mirrorConsumer
+      timeoutSeconds: 900
+resources:
+  - key: desk
+    path: src/frontend/desk/index.tsx
+  - key: request
+    path: src/frontend/request/index.tsx
+  - key: start
+    path: src/frontend/start/index.tsx
+  - key: portal
+    path: src/frontend/portal/index.tsx
+  - key: assets
+    path: assets
+  - key: agent
+    path: rovo/agent
+  # Custom UI inside the queue page's UI Kit Frame: the live drag preview (wave 2, C). Built by
+  # `npm run build:frame`; the build is committed and a test checks it is current.
+  - key: drag-preview
+    path: static/drag-preview/build
+  - key: automation-config
+    path: src/frontend/automation/index.tsx
+  - key: gadget
+    path: src/frontend/gadget/index.tsx
+  - key: gadget-edit
+    path: src/frontend/gadget/edit.tsx
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - read:servicedesk-request
+    - write:servicedesk-request
+    - manage:jira-configuration
+    - storage:app
+app:
+  runtime:
+    name: nodejs24.x
+    # Optional; the default is x86_64. arm64 is the cheaper choice (manifest reference, "Runtime").
+    # memoryMB is left at its 512 MB default: memory also sets CPU, and the scheduler needs it.
+    architecture: arm64
+  # Required from 5 Jan 2027 for apps with rovo:mcp or rovo:skill modules.
+  # Limits: tag 8 characters, description 100, keywords 50 combined.
+  rovo:
+    tag: hqueue
+    description: See whose promise slips before you accept a rush request
+    keywords:
+      - queue
+      - rush
+      - promise
+      - review-desk
+  id: ari:cloud:ecosystem::app/fd1487dd-d25e-4426-9c83-0f8f9d0b618a

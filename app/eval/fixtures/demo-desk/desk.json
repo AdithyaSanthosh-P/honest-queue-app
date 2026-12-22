@@ -1,0 +1,150 @@
+{
+  "today": "2027-01-04",
+  "policy": { "stickyOwner": true, "reviewerOrder": "listed" },
+  "reviewers": [
+    { "id": "Ben", "team": "Legal" },
+    { "id": "Ana", "team": "Legal" },
+    { "id": "Noor", "team": "Privacy" },
+    { "id": "Maya", "team": "Privacy" },
+    { "id": "Sam", "team": "Security" },
+    { "id": "Tara", "team": "Security" },
+    { "id": "Fay", "team": "Finance" }
+  ],
+  "absences": [
+    { "reviewer": "Maya", "date": "2027-01-06", "note": "Day off" },
+    { "reviewer": "Sam", "date": "2027-01-07", "note": "Training" },
+    { "reviewer": "Ben", "date": "2027-01-08", "note": "Day off" },
+    { "reviewer": "Ana", "date": "2027-01-11", "note": "Conference" },
+    { "reviewer": "Ana", "date": "2027-01-12", "note": "Conference" },
+    { "reviewer": "Tara", "date": "2027-01-12", "note": "Day off" },
+    { "reviewer": "Fay", "date": "2027-01-13", "note": "Leave" },
+    { "reviewer": "Fay", "date": "2027-01-14", "note": "Leave" },
+    { "reviewer": "Fay", "date": "2027-01-15", "note": "Leave" },
+    { "reviewer": "Noor", "date": "2027-01-20", "note": "Day off" }
+  ],
+  "holidays": [{ "date": "2027-01-18", "name": "Company day" }],
+  "requests": [
+    {
+      "id": "hr-contractor-policy",
+      "summary": "HR - Contractor policy update",
+      "deadline": "2027-01-06",
+      "steps": [{ "team": "Legal", "days": 2 }]
+    },
+    {
+      "id": "globex-data-sharing",
+      "summary": "Globex - Data sharing agreement",
+      "deadline": "2027-01-06",
+      "steps": [{ "team": "Legal", "days": 1 }, { "team": "Privacy", "days": 1, "reviewer": "Maya" }],
+      "note": "Maya only for Privacy: she negotiated Globex's first agreement."
+    },
+    {
+      "id": "initech-security-questionnaire",
+      "summary": "Initech - Vendor security questionnaire",
+      "deadline": "2027-01-08",
+      "steps": [{ "team": "Security", "days": 2 }]
+    },
+    {
+      "id": "umbrella-dpa-renewal",
+      "summary": "Umbrella - DPA renewal",
+      "deadline": "2027-01-12",
+      "steps": [{ "team": "Legal", "days": 2, "reviewer": "Ana" }, { "team": "Privacy", "days": 1 }],
+      "note": "Ana only for Legal: Umbrella's counsel deals with her."
+    },
+    {
+      "id": "finance-pricing-exception",
+      "summary": "Finance - Pricing exception",
+      "deadline": "2027-01-13",
+      "steps": [{ "team": "Finance", "days": 2 }, { "team": "Legal", "days": 1 }]
+    },
+    {
+      "id": "hooli-pen-test-scope",
+      "summary": "Hooli - Pen test scope",
+      "deadline": "2027-01-11",
+      "steps": [{ "team": "Security", "days": 3 }, { "team": "Legal", "days": 1 }]
+    },
+    {
+      "id": "stark-msa-redline",
+      "summary": "Stark - MSA redline",
+      "deadline": "2027-01-13",
+      "steps": [{ "team": "Legal", "days": 2 }]
+    },
+    {
+      "id": "wayne-dpia",
+      "summary": "Wayne - DPIA",
+      "deadline": "2027-01-15",
+      "steps": [{ "team": "Privacy", "days": 2 }, { "team": "Security", "days": 1 }]
+    },
+    {
+      "id": "soylent-procurement-pack",
+      "summary": "Soylent - Procurement pack",
+      "deadline": "2027-01-19",
+      "steps": [{ "team": "Finance", "days": 1 }, { "team": "Legal", "days": 1 }, { "team": "Security", "days": 1 }]
+    },
+    {
+      "id": "acme-subprocessor-list",
+      "summary": "Acme - Subprocessor list",
+      "deadline": "2027-01-07",
+      "steps": [{ "team": "Privacy", "days": 1 }]
+    },
+    {
+      "id": "cyberdyne-export-check",
+      "summary": "Cyberdyne - Export control check",
+      "deadline": "2027-01-20",
+      "steps": [{ "team": "Legal", "days": 1 }, { "team": "Security", "days": 2 }]
+    },
+    {
+      "id": "tyrell-retention-policy",
+      "summary": "Tyrell - Retention policy",
+      "deadline": "2027-01-22",
+      "steps": [{ "team": "Privacy", "days": 2 }]
+    },
+    {
+      "id": "gringotts-payment-terms",
+      "summary": "Gringotts - Payment terms",
+      "deadline": "2027-01-15",
+      "steps": [{ "team": "Finance", "days": 1 }]
+    },
+    {
+      "id": "oscorp-nda",
+      "summary": "Oscorp - NDA",
+      "deadline": "2027-01-15",
+      "steps": [{ "team": "Legal", "days": 1 }]
+    },
+    {
+      "id": "vandelay-import-terms",
+      "summary": "Vandelay - Import terms",
+      "deadline": "2027-01-21",
+      "steps": [{ "team": "Legal", "days": 1, "reviewer": "Ana" }, { "team": "Finance", "days": 1 }],
+      "note": "Ana only for Legal: she holds the import licence background."
+    },
+    {
+      "id": "massive-soc2-review",
+      "summary": "Massive Dynamic - SOC 2 review",
+      "deadline": "2027-01-22",
+      "steps": [{ "team": "Security", "days": 2 }, { "team": "Privacy", "days": 1 }]
+    },
+    {
+      "id": "duff-marketing-consent",
+      "summary": "Duff - Marketing consent wording",
+      "deadline": "2027-01-19",
+      "steps": [{ "team": "Privacy", "days": 1 }, { "team": "Legal", "days": 1 }]
+    },
+    {
+      "id": "pied-piper-code-escrow",
+      "summary": "Pied Piper - Code escrow",
+      "deadline": "2027-01-25",
+      "steps": [{ "team": "Legal", "days": 2 }, { "team": "Security", "days": 1 }, { "team": "Finance", "days": 1 }]
+    }
+  ],
+  "rush": {
+    "id": "rush-acquisition-nda",
+    "summary": "CEO office - Acquisition NDA",
+    "deadline": "2027-01-06",
+    "steps": [{ "team": "Legal", "days": 1, "reviewer": "Ana" }, { "team": "Privacy", "days": 1 }],
+    "note": "Ana only for Legal: she is the only one cleared on the acquisition."
+  },
+  "story": {
+    "request": "globex-data-sharing",
+    "edit": { "reviewer": "Maya", "from": "2027-01-06", "to": "2027-01-08" }
+  }
+}

@@ -1,0 +1,143 @@
+/* The drag preview inside the queue page's Frame (wave 2, C). Plain colours close to the Atlassian
+   design tokens; status is always said in words too, never by colour alone. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  color: #172b4d;
+}
+body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+main {
+  padding: 4px 0 8px;
+}
+.status {
+  margin: 0 0 4px;
+  color: #44546f;
+}
+.summary {
+  margin: 0 0 8px;
+  font-weight: 600;
+  min-height: 1em;
+}
+.summary.danger {
+  color: #ae2e24;
+}
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.row {
+  display: grid;
+  /* The title gives way first, so the dates always fit (they were cut off at 1366 px, 14 Dec). */
+  grid-template-columns: 28px 18px minmax(0, 1fr) max-content max-content max-content;
+  grid-template-areas: 'place handle what date promise label';
+  max-width: 100%;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  margin: 0 0 4px;
+  border: 1px solid #dcdfe4;
+  border-radius: 4px;
+  background: #ffffff;
+  cursor: grab;
+}
+.row:focus {
+  outline: 2px solid #0c66e4;
+  outline-offset: 1px;
+}
+.row.dragging {
+  opacity: 0.6;
+  border-style: dashed;
+}
+.row.newly-late {
+  border-color: #ae2e24;
+  border-left-width: 4px;
+}
+.place {
+  color: #626f86;
+  text-align: right;
+}
+.handle {
+  color: #8590a2;
+  letter-spacing: -2px;
+}
+.what {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+.key {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.date,
+.promise {
+  color: #44546f;
+  white-space: nowrap;
+}
+.label {
+  justify-self: end;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.label.danger {
+  color: #ae2e24;
+  background: #ffeceb;
+}
+.label.warning {
+  color: #a54800;
+  background: #fff7d6;
+}
+.label.success {
+  color: #216e4e;
+  background: #dcfff1;
+}
+.place {
+  grid-area: place;
+}
+.handle {
+  grid-area: handle;
+}
+.what {
+  grid-area: what;
+}
+.date {
+  grid-area: date;
+}
+.promise {
+  grid-area: promise;
+}
+.label {
+  grid-area: label;
+}
+/* A narrow Frame: the dates and the label go on a second line under the title, never off the edge. */
+@media (max-width: 720px) {
+  .row {
+    grid-template-columns: 28px 18px max-content max-content minmax(0, 1fr);
+    grid-template-areas:
+      'place handle what what what'
+      '. . date promise label';
+    row-gap: 4px;
+  }
+  .label {
+    justify-self: start;
+  }
+}

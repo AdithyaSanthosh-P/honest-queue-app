@@ -1,0 +1,378 @@
+{
+  "today": "2027-01-04",
+  "policy": {
+    "stickyOwner": true,
+    "reviewerOrder": "listed"
+  },
+  "reviewers": [
+    {
+      "id": "Ravi",
+      "team": "Security"
+    },
+    {
+      "id": "Elena",
+      "team": "Security"
+    },
+    {
+      "id": "Jonas",
+      "team": "Ops"
+    },
+    {
+      "id": "Mei",
+      "team": "Ops"
+    },
+    {
+      "id": "Lena",
+      "team": "Network"
+    },
+    {
+      "id": "Kofi",
+      "team": "Network"
+    },
+    {
+      "id": "Priya",
+      "team": "Change Advisory"
+    }
+  ],
+  "absences": [
+    {
+      "reviewer": "Mei",
+      "date": "2027-01-06",
+      "note": "Day off"
+    },
+    {
+      "reviewer": "Lena",
+      "date": "2027-01-07",
+      "note": "Training"
+    },
+    {
+      "reviewer": "Ravi",
+      "date": "2027-01-08",
+      "note": "Day off"
+    },
+    {
+      "reviewer": "Elena",
+      "date": "2027-01-11",
+      "note": "Conference"
+    },
+    {
+      "reviewer": "Elena",
+      "date": "2027-01-12",
+      "note": "Conference"
+    },
+    {
+      "reviewer": "Kofi",
+      "date": "2027-01-12",
+      "note": "Day off"
+    },
+    {
+      "reviewer": "Priya",
+      "date": "2027-01-13",
+      "note": "Leave"
+    },
+    {
+      "reviewer": "Priya",
+      "date": "2027-01-14",
+      "note": "Leave"
+    },
+    {
+      "reviewer": "Priya",
+      "date": "2027-01-15",
+      "note": "Leave"
+    },
+    {
+      "reviewer": "Jonas",
+      "date": "2027-01-20",
+      "note": "On-call rest day"
+    }
+  ],
+  "holidays": [
+    {
+      "date": "2027-01-18",
+      "name": "Company day"
+    }
+  ],
+  "requests": [
+    {
+      "id": "fw-rule-payments-api",
+      "summary": "Security review - Firewall rule for the payments API",
+      "deadline": "2027-01-06",
+      "steps": [
+        {
+          "team": "Security",
+          "days": 2
+        }
+      ]
+    },
+    {
+      "id": "orders-db-migration",
+      "summary": "Ops - Orders database migration (scheduled window)",
+      "deadline": "2027-01-06",
+      "steps": [
+        {
+          "team": "Security",
+          "days": 1
+        },
+        {
+          "team": "Ops",
+          "days": 1,
+          "reviewer": "Mei"
+        }
+      ],
+      "note": "Mei only for Ops: she wrote the migration runbook."
+    },
+    {
+      "id": "office-vpn-tunnel",
+      "summary": "Network - VPN tunnel for the new office",
+      "deadline": "2027-01-08",
+      "steps": [
+        {
+          "team": "Network",
+          "days": 2
+        }
+      ]
+    },
+    {
+      "id": "analytics-db-read-access",
+      "summary": "Access request - Read access to the production database for analytics",
+      "deadline": "2027-01-12",
+      "steps": [
+        {
+          "team": "Security",
+          "days": 2,
+          "reviewer": "Elena"
+        },
+        {
+          "team": "Ops",
+          "days": 1
+        }
+      ],
+      "note": "Elena only for Security: she approves all production database access."
+    },
+    {
+      "id": "load-balancer-replacement",
+      "summary": "Change - Load balancer replacement",
+      "deadline": "2027-01-13",
+      "steps": [
+        {
+          "team": "Change Advisory",
+          "days": 2
+        },
+        {
+          "team": "Security",
+          "days": 1
+        }
+      ]
+    },
+    {
+      "id": "core-switch-firmware",
+      "summary": "Network - Core switch firmware upgrade",
+      "deadline": "2027-01-11",
+      "steps": [
+        {
+          "team": "Network",
+          "days": 3
+        },
+        {
+          "team": "Security",
+          "days": 1
+        }
+      ]
+    },
+    {
+      "id": "hr-system-sso",
+      "summary": "Security review - Single sign-on for the HR system",
+      "deadline": "2027-01-13",
+      "steps": [
+        {
+          "team": "Security",
+          "days": 2
+        }
+      ]
+    },
+    {
+      "id": "backup-server-move",
+      "summary": "Ops - Backup server move",
+      "deadline": "2027-01-15",
+      "steps": [
+        {
+          "team": "Ops",
+          "days": 2
+        },
+        {
+          "team": "Network",
+          "days": 1
+        }
+      ]
+    },
+    {
+      "id": "monitoring-agent-rollout",
+      "summary": "Change - New monitoring agent rollout",
+      "deadline": "2027-01-19",
+      "steps": [
+        {
+          "team": "Change Advisory",
+          "days": 1
+        },
+        {
+          "team": "Security",
+          "days": 1
+        },
+        {
+          "team": "Network",
+          "days": 1
+        }
+      ]
+    },
+    {
+      "id": "build-server-disks",
+      "summary": "Ops - Disk expansion on the build servers",
+      "deadline": "2027-01-07",
+      "steps": [
+        {
+          "team": "Ops",
+          "days": 1
+        }
+      ]
+    },
+    {
+      "id": "partner-sftp-access",
+      "summary": "Security review - SFTP access for a partner",
+      "deadline": "2027-01-20",
+      "steps": [
+        {
+          "team": "Security",
+          "days": 1
+        },
+        {
+          "team": "Network",
+          "days": 2
+        }
+      ]
+    },
+    {
+      "id": "log-retention-cleanup",
+      "summary": "Ops - Log retention cleanup",
+      "deadline": "2027-01-22",
+      "steps": [
+        {
+          "team": "Ops",
+          "days": 2
+        }
+      ]
+    },
+    {
+      "id": "website-certificate",
+      "summary": "Change - Certificate renewal for the website",
+      "deadline": "2027-01-15",
+      "steps": [
+        {
+          "team": "Change Advisory",
+          "days": 1
+        }
+      ]
+    },
+    {
+      "id": "dba-admin-rights",
+      "summary": "Access request - Admin rights for the new database administrator",
+      "deadline": "2027-01-15",
+      "steps": [
+        {
+          "team": "Security",
+          "days": 1
+        }
+      ]
+    },
+    {
+      "id": "break-glass-review",
+      "summary": "Access request - Break-glass account review",
+      "deadline": "2027-01-21",
+      "steps": [
+        {
+          "team": "Security",
+          "days": 1,
+          "reviewer": "Elena"
+        },
+        {
+          "team": "Change Advisory",
+          "days": 1
+        }
+      ],
+      "note": "Elena only for Security: she keeps the break-glass register."
+    },
+    {
+      "id": "warehouse-wifi",
+      "summary": "Network - Wi-Fi upgrade in the warehouse",
+      "deadline": "2027-01-22",
+      "steps": [
+        {
+          "team": "Network",
+          "days": 2
+        },
+        {
+          "team": "Ops",
+          "days": 1
+        }
+      ]
+    },
+    {
+      "id": "mail-server-patching",
+      "summary": "Ops - Patch window for the mail servers",
+      "deadline": "2027-01-19",
+      "steps": [
+        {
+          "team": "Ops",
+          "days": 1
+        },
+        {
+          "team": "Security",
+          "days": 1
+        }
+      ]
+    },
+    {
+      "id": "billing-release-window",
+      "summary": "Change - Production deploy window for the billing release",
+      "deadline": "2027-01-25",
+      "steps": [
+        {
+          "team": "Security",
+          "days": 2
+        },
+        {
+          "team": "Network",
+          "days": 1
+        },
+        {
+          "team": "Change Advisory",
+          "days": 1
+        }
+      ]
+    }
+  ],
+  "rush": {
+    "id": "rush-vpn-gateway-patch",
+    "summary": "Security - Urgent patch for the VPN gateway (critical vulnerability)",
+    "deadline": "2027-01-05",
+    "steps": [
+      {
+        "team": "Security",
+        "days": 1,
+        "reviewer": "Elena"
+      },
+      {
+        "team": "Ops",
+        "days": 1
+      }
+    ],
+    "note": "Elena only for Security: she is the only one with access to the gateway console."
+  },
+  "story": {
+    "request": "orders-db-migration",
+    "edit": {
+      "reviewer": "Mei",
+      "from": "2027-01-06",
+      "to": "2027-01-08"
+    }
+  }
+}

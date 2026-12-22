@@ -1,0 +1,15 @@
+{
+  "today": "2026-10-05",
+  "lastDay": "2026-10-30",
+  "policy": { "stickyOwner": true, "reviewerOrder": "alphabetical" },
+  "rush": {
+    "request_id": "RD-450",
+    "deadline": "2026-10-15",
+    "steps": "Contracts[Inez]:2>Privacy:2>Assurance[Owen]:1"
+  },
+  "options": {
+    "expedite": { "before": "FIRST" },
+    "standard": { "before": "RD-429" },
+    "cover": { "before": "RD-429", "removeAbsences": [{ "reviewer": "Mina", "date": "2026-10-06" }] }
+  }
+}

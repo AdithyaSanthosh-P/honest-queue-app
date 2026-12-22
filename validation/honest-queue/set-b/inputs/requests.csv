@@ -1,0 +1,25 @@
+request_id,customer,rank,deadline,steps
+RD-427,Field Training,1,2026-10-13,Privacy:3>Contracts:2
+RD-408,Retail Partnerships,2,2026-10-14,Contracts[Inez]:3>Procurement:2
+RD-436,Customer Analytics,3,2026-10-02,Assurance:2>Privacy[Mina]:2
+RD-415,Studio Services,4,2026-10-14,Procurement:3>Contracts:1
+RD-419,Transport,5,2026-10-13,Privacy[Tariq]:2>Assurance:2
+RD-443,Cloud Operations,6,2026-10-14,Contracts:2>Privacy:2
+RD-410,Facilities,7,2026-10-15,Assurance[Owen]:3>Procurement:2
+RD-429,Research Services,8,2026-10-16,Procurement[Sal]:2>Privacy:1>Contracts:2
+RD-417,Wholesale,9,2026-10-16,Contracts[Vera]:2>Assurance:3
+RD-445,Member Support,10,2026-10-19,Privacy:3>Procurement:1
+RD-423,Product Design,11,2026-10-20,Assurance:1>Contracts[Inez]:2>Privacy:1
+RD-438,Learning,12,2026-10-16,Procurement:3>Assurance[Bea]:1
+RD-412,Finance Systems,13,2026-10-21,Contracts:3>Privacy:2
+RD-430,People Operations,14,2026-10-20,Privacy[Mina]:2>Privacy:1>Assurance:1
+RD-441,Print Services,15,2026-10-21,Procurement:2>Contracts:2
+RD-414,Events,16,2026-10-20,Assurance:2>Procurement[Jules]:2
+RD-426,Digital Sales,17,2026-10-21,Contracts:2>Assurance:2
+RD-440,Market Research,18,2026-10-23,Privacy:2>Contracts[Vera]:2
+RD-421,Warranty Services,19,2026-10-23,Procurement:3>Privacy:2
+RD-409,Internal Tools,20,2026-10-23,Assurance:2>Procurement:1
+RD-435,Regional Planning,21,2026-10-26,Contracts:2>Procurement:2
+RD-418,Accessibility,22,2026-10-27,Privacy[Tariq]:2>Assurance:1
+RD-433,Service Quality,23,2026-10-27,Assurance:2>Privacy:1
+RD-424,Archive Services,24,2026-10-29,Procurement:2>Contracts:2>Assurance:1

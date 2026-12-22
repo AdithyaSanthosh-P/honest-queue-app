@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    name: Lint, typecheck and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          # Same major version as the Forge function runtime (nodejs24.x).
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      # Scope and module freeze: fails when manifest.yml's scopes, module types,
+      # tools or wiring change without the test's pinned lists changing too.
+      - name: Scopes and modules unchanged
+        run: npx vitest run test/manifest.test.ts
+      - run: npm test
+      # The scheduler and the step parser must stay at 90% line, statement, function and branch coverage.
+      - run: npm run coverage
+
