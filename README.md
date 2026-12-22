@@ -12,9 +12,9 @@ A Jira Service Management app that shows a desk lead **whose promise breaks, and
 
 </div>
 
-![Put the NDA first and Globex is late; put it third and every promise is kept](docs/images/compare.png)
-
 > **This is a clean copy, not the whole history.** We built Honest Queue in a private working repo: **684 commits between 11 and 21 December 2026**. That repo is also full of planning notes, research and drafts, so for judging we published the app, its tests and its docs here as a fresh repo. The few commits you see are the publishing, not the work. [What was left out](#about-this-repo).
+
+![Put the NDA first and Globex is late; put it third and every promise is kept](docs/images/compare.png)
 
 ## The problem
 
