@@ -137,7 +137,7 @@ Then follow **[Try it in 15 minutes](docs/try-it.md)**.
 |---|---|
 | **Copied unchanged** | The app's own code in `app/src/`, `app/shared/` and `app/manifest.yml`, from the last commit behind the live version |
 | **Left out** | Planning notes, research, internal reviews, submission drafts, coding-assistant setup, and the tests that only check those documents |
-| **Written or tidied for this copy** | This README, the guides in `docs/`, the licence, the CI file, and small edits to notes and two test files |
+| **Written or tidied for this copy** | This README, the guides in `docs/`, the licence, the CI file, and small edits to notes and tests |
 | **You'll notice** | Some code comments mention files like `docs/spikes/T-005.md` or a review by name. Those live in the private repo; we left the comments in, because they say why the code is the way it is |
 
 | Folder | What's in it |

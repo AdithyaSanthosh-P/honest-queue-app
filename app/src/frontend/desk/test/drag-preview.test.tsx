@@ -13,36 +13,15 @@ import type { Backend, ResolverName } from '../../../../shared';
 import { createFakeBackend, SAMPLE, type FakeBackend } from '../../../../shared/fakes';
 import { DRAG_EVENTS, type DragData } from '../../../frame/drag-preview/messages';
 import { moveItem, previewOrder } from '../../../frame/drag-preview/preview';
-// Loaded up front, so the page's two dynamic imports at once always get the stand-in below, never the real bridge.
-import '@forge/bridge';
+import * as bridge from '@forge/bridge';
 import { BackendProvider } from '../../shared';
 import { elements, render, settle, words } from '../../shared/test/render';
 import { DeskScreen } from '../DeskScreen';
 
-const bus = vi.hoisted(() => {
-  const listeners = new Map<string, Array<(payload: unknown) => void>>();
-  const sent: Array<{ event: string; payload: unknown }> = [];
-  return {
-    listeners,
-    sent,
-    /** As the page or the Frame emits: every listener for that name hears it. */
-    async emit(event: string, payload?: unknown) {
-      sent.push({ event, payload });
-      for (const listener of listeners.get(event) ?? []) listener(payload);
-    },
-    async on(event: string, callback: (payload: unknown) => void) {
-      listeners.set(event, [...(listeners.get(event) ?? []), callback]);
-      return { unsubscribe: () => listeners.set(event, (listeners.get(event) ?? []).filter((candidate) => candidate !== callback)) };
-    },
-    reset() {
-      listeners.clear();
-      sent.length = 0;
-    },
-  };
-});
-
 vi.mock('@forge/react', () => import('../../shared/test/forge-react-stub'));
-vi.mock('@forge/bridge', () => ({ view: { getContext: () => Promise.resolve({}) }, invoke: () => Promise.reject(new Error('no bridge')), events: { emit: bus.emit, on: bus.on } }));
+vi.mock('@forge/bridge'); // app/__mocks__/@forge/bridge.ts
+
+const { bus } = bridge as unknown as typeof import('../../../../__mocks__/@forge/bridge');
 
 function recording(fake: FakeBackend) {
   const calls: Array<{ name: ResolverName; payload: unknown }> = [];
